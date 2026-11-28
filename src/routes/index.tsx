@@ -523,7 +523,7 @@ function Index() {
             <li><strong>Patente, VTV, cochera, cuota y otros</strong>: pasados a valor anual.</li>
             <li><strong>Rango total</strong>: el mínimo suma todos los mínimos; el máximo suma todos los máximos. El costo por km es ese total dividido por los km anuales.</li>
             <li>Los valores de precio, consumo, seguro y service corresponden a la versión elegida: cada versión tiene sus propios datos.</li>
-            <li>Autos eléctricos: el consumo de combustible es 0 y no se pondera. El costo de la carga eléctrica no está incluido en el resultado porque varía según la tarifa, el tipo de carga y el uso de cada persona, salvo que cargues tu consumo (kWh/100 km) y el precio del kWh: ahí se suma como (km por año ÷ 100) × consumo × precio del kWh.</li>
+            <li>Autos eléctricos: el consumo de combustible es 0 y no se pondera. El costo de la carga eléctrica no está incluido en el resultado porque varía según la tarifa, el tipo de carga y el uso de cada persona, salvo que cargues el precio del kWh. El consumo (kWh/100 km) aparece solo cuando hay dato de fábrica y lo podés cambiar por el tuyo; con los dos, la carga se suma como (km por año ÷ 100) × consumo × precio del kWh.</li>
             <li>Datos de referencia: noviembre 2026.</li>
           </ul>
           <h3 className="mt-8 text-lg font-medium">Fuentes</h3>
