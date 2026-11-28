@@ -349,10 +349,7 @@ function Index() {
                 {modelo?.serviceEstimado && (
                   <Campo label="Service cada (km)"><Num value={intervaloKm} step={1000} onChange={setIntervaloKm} max={100_000} /></Campo>
                 )}
-                <Campo label="Patente ($)" est={patenteEstimada} nota={<>
-                  ARBA 2026 (PBA): escala progresiva sobre el precio 0km como aproximación de la valuación fiscal. El monto queda editable.
-                  <span className="mt-1 block">Estimación anual: {ars(patenteAnualEstimada)}.</span>
-                </>}>
+                <Campo label="Patente ($)" est={patenteEstimada} nota="ARBA 2026 (PBA): escala progresiva sobre el precio 0km como aproximación de la valuación fiscal. El monto queda editable.">
                   <div className={cajaConSelectorCls}>
                     <Num value={patente} onChange={setPatenteManual} ariaLabel="Patente ($)" className={montoEnCajaCls} />
                     <select aria-label="Frecuencia de patente" className={selectorEnCajaCls} value={patenteFrec} onChange={(e) => {
