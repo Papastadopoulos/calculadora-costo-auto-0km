@@ -32,9 +32,9 @@ const Estimado = () => (
   </span>
 );
 
-function Campo({ label, children, nota, est }: { label: string; children: ReactNode; nota?: ReactNode; est?: boolean | undefined }) {
+function Campo({ label, children, nota, est, className }: { label: string; children: ReactNode; nota?: ReactNode; est?: boolean | undefined; className?: string }) {
   return (
-    <label className="block">
+    <label className={`block ${className ?? ""}`}>
       <span className="mb-1 flex items-center text-sm font-medium">{label}{est && <Estimado />}</span>
       {children}
       {nota && <span className="mt-1 block text-xs text-muted-foreground">{nota}</span>}
@@ -344,13 +344,13 @@ function Index() {
                 {modelo?.serviceEstimado && (
                   <Campo label="Service cada (km)"><Num value={intervaloKm} step={1000} onChange={setIntervaloKm} max={100_000} /></Campo>
                 )}
-                <Campo label="Patente ($)" est={patenteEstimada} nota={<>
+                <Campo label="Patente ($)" className="lg:col-span-2" est={patenteEstimada} nota={<>
                   ARBA 2026 (PBA): escala progresiva sobre el precio 0km como aproximación de la valuación fiscal. El monto queda editable.
                   <span className="mt-1 block">Estimación anual: {ars(patenteAnualEstimada)}.</span>
                 </>}>
                   <div className="flex gap-2">
                     <div className="min-w-0 flex-1"><Num value={patente} onChange={setPatenteManual} ariaLabel="Patente ($)" /></div>
-                    <select aria-label="Frecuencia de patente" className={`${inputCls.replace("w-full", "w-28")} shrink-0`} value={patenteFrec} onChange={(e) => {
+                    <select aria-label="Frecuencia de patente" className={`${inputCls.replace("w-full", "w-32")} shrink-0`} value={patenteFrec} onChange={(e) => {
                       const frecuencia = e.target.value as typeof patenteFrec;
                       if (patenteManual !== null) setPatenteManual(patenteManual * (patenteFrec === "mensual" ? 12 : 6) / (frecuencia === "mensual" ? 12 : 6));
                       setPatenteFrec(frecuencia);
@@ -359,12 +359,12 @@ function Index() {
                     </select>
                   </div>
                 </Campo>
-                <Campo label="VTV anual ($)" nota="Referencia oct-2026, editable.">
+                <Campo label="VTV anual ($)" className="lg:col-span-2" nota="Referencia oct-2026, editable.">
                   <div className="flex gap-2">
-                    <select aria-label="Jurisdicción de la VTV" className={`${inputCls} w-28`} value={vtvJur} onChange={(e) => { const j = e.target.value as "PBA" | "CABA"; setVtvJur(j); setVtv(VTV_REF[j]); }}>
+                    <select aria-label="Jurisdicción de la VTV" className={`${inputCls.replace("w-full", "w-28")} shrink-0`} value={vtvJur} onChange={(e) => { const j = e.target.value as "PBA" | "CABA"; setVtvJur(j); setVtv(VTV_REF[j]); }}>
                       <option>PBA</option><option>CABA</option>
                     </select>
-                    <Num value={vtv} onChange={setVtv} ariaLabel="VTV anual ($)" max={5_000_000} />
+                    <div className="min-w-0 flex-1"><Num value={vtv} onChange={setVtv} ariaLabel="VTV anual ($)" max={5_000_000} /></div>
                   </div>
                 </Campo>
               </div>
