@@ -32,9 +32,14 @@ const Estimado = () => (
   </span>
 );
 
-function Campo({ label, children, nota, est, className }: { label: string; children: ReactNode; nota?: ReactNode; est?: boolean | undefined; className?: string }) {
+/** Monto y selector en una sola caja (patente con su frecuencia, VTV con su jurisdicción). */
+const cajaConSelectorCls = "flex w-full min-h-11 overflow-hidden rounded-md border border-input bg-card focus-within:ring-2 focus-within:ring-ring sm:min-h-0";
+const montoEnCajaCls = "w-full min-w-0 bg-transparent px-3 py-2 text-base outline-none sm:text-sm";
+const selectorEnCajaCls = "shrink-0 border-l border-input bg-muted/40 px-2 text-base outline-none sm:text-sm";
+
+function Campo({ label, children, nota, est }: { label: string; children: ReactNode; nota?: ReactNode; est?: boolean | undefined }) {
   return (
-    <label className={`block ${className ?? ""}`}>
+    <label className="block">
       <span className="mb-1 flex items-center text-sm font-medium">{label}{est && <Estimado />}</span>
       {children}
       {nota && <span className="mt-1 block text-xs text-muted-foreground">{nota}</span>}
@@ -53,7 +58,7 @@ const inputCls = "w-full min-h-11 rounded-md border border-input bg-card px-3 py
  * El valor mensual se usa tal cual (×1) en el total por mes; el ×12 aparece solo en el desglose anual.
  * Tope (max): un número exagerado se corta en el máximo para que el resultado no se desborde.
  */
-function Num({ value, onChange, step = 1, ariaLabel, max = TOPE_MENSUAL }: { value: number; onChange: (n: number) => void; step?: number; ariaLabel?: string; max?: number }) {
+function Num({ value, onChange, step = 1, ariaLabel, max = TOPE_MENSUAL, className = inputCls }: { value: number; onChange: (n: number) => void; step?: number; ariaLabel?: string; max?: number; className?: string }) {
   const decimales = step < 1 ? Math.max(1, (String(value).split(".")[1] ?? "").length) : 0;
   const [txt, setTxt] = useState<string | null>(null);
   const fmt = (n: number) =>
@@ -72,7 +77,7 @@ function Num({ value, onChange, step = 1, ariaLabel, max = TOPE_MENSUAL }: { val
       inputMode="decimal"
       autoComplete="off"
       aria-label={ariaLabel}
-      className={inputCls}
+      className={className}
       value={txt ?? fmt(value)}
       onFocus={(e) => {
         setTxt(String(Number.isFinite(value) ? value : 0).replace(".", ","));
@@ -344,13 +349,13 @@ function Index() {
                 {modelo?.serviceEstimado && (
                   <Campo label="Service cada (km)"><Num value={intervaloKm} step={1000} onChange={setIntervaloKm} max={100_000} /></Campo>
                 )}
-                <Campo label="Patente ($)" className="lg:col-span-2" est={patenteEstimada} nota={<>
+                <Campo label="Patente ($)" est={patenteEstimada} nota={<>
                   ARBA 2026 (PBA): escala progresiva sobre el precio 0km como aproximación de la valuación fiscal. El monto queda editable.
                   <span className="mt-1 block">Estimación anual: {ars(patenteAnualEstimada)}.</span>
                 </>}>
-                  <div className="flex gap-2">
-                    <div className="min-w-0 flex-1"><Num value={patente} onChange={setPatenteManual} ariaLabel="Patente ($)" /></div>
-                    <select aria-label="Frecuencia de patente" className={`${inputCls.replace("w-full", "w-32")} shrink-0`} value={patenteFrec} onChange={(e) => {
+                  <div className={cajaConSelectorCls}>
+                    <Num value={patente} onChange={setPatenteManual} ariaLabel="Patente ($)" className={montoEnCajaCls} />
+                    <select aria-label="Frecuencia de patente" className={selectorEnCajaCls} value={patenteFrec} onChange={(e) => {
                       const frecuencia = e.target.value as typeof patenteFrec;
                       if (patenteManual !== null) setPatenteManual(patenteManual * (patenteFrec === "mensual" ? 12 : 6) / (frecuencia === "mensual" ? 12 : 6));
                       setPatenteFrec(frecuencia);
@@ -359,12 +364,12 @@ function Index() {
                     </select>
                   </div>
                 </Campo>
-                <Campo label="VTV anual ($)" className="lg:col-span-2" nota="Referencia oct-2026, editable.">
-                  <div className="flex gap-2">
-                    <select aria-label="Jurisdicción de la VTV" className={`${inputCls.replace("w-full", "w-28")} shrink-0`} value={vtvJur} onChange={(e) => { const j = e.target.value as "PBA" | "CABA"; setVtvJur(j); setVtv(VTV_REF[j]); }}>
+                <Campo label="VTV anual ($)" nota="Referencia oct-2026, editable.">
+                  <div className={cajaConSelectorCls}>
+                    <Num value={vtv} onChange={setVtv} ariaLabel="VTV anual ($)" max={5_000_000} className={montoEnCajaCls} />
+                    <select aria-label="Jurisdicción de la VTV" className={selectorEnCajaCls} value={vtvJur} onChange={(e) => { const j = e.target.value as "PBA" | "CABA"; setVtvJur(j); setVtv(VTV_REF[j]); }}>
                       <option>PBA</option><option>CABA</option>
                     </select>
-                    <div className="min-w-0 flex-1"><Num value={vtv} onChange={setVtv} ariaLabel="VTV anual ($)" max={5_000_000} /></div>
                   </div>
                 </Campo>
               </div>
