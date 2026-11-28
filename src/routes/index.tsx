@@ -259,14 +259,9 @@ function Index() {
         <div className="mx-auto max-w-5xl px-5 pb-8 pt-6 md:pb-10 md:pt-8">
           <p className="text-sm text-muted-foreground">Precios de referencia: noviembre 2026</p>
           <h1 className="mt-6 text-4xl leading-[0.95] md:mt-6 md:text-6xl">¿<span className="text-cuanto">Cuánto</span> te va a costar<br />tu próximo auto?</h1>
-          <div className="mt-5 grid gap-4 md:mt-6 md:grid-cols-[1fr_auto] md:items-end md:gap-6">
-            <p className="max-w-lg text-base text-muted-foreground md:text-lg">
-              Antes de comprar tu 0km, descubrí cuánto te va a costar cada kilómetro: combustible, seguro, patente, VTV, service y más.
-            </p>
-            <a href="#calculadora" className="inline-flex min-h-11 w-fit items-end border-b-2 border-accent pb-1 font-medium transition hover:text-accent sm:min-h-0">
-              Ir a la calculadora
-            </a>
-          </div>
+          <p className="mt-5 max-w-lg text-base text-muted-foreground md:mt-6 md:text-lg">
+            Antes de comprar tu 0km, descubrí cuánto te va a costar cada kilómetro: combustible, seguro, patente, VTV, service y más.
+          </p>
         </div>
       </header>
 
