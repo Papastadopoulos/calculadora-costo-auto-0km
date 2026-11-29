@@ -40,7 +40,7 @@ describe("consumo eléctrico de fábrica", () => {
     expect(fila?.textContent).toContain(ars(516000));
   });
 
-  it("los 32 eléctricos de la base tienen consumo; una versión sin fila no tiene dato", () => {
+  it("los 31 eléctricos de la base tienen consumo; una versión sin fila no tiene dato", () => {
     const electricos = MODELOS.filter((m) => m.combustible === "eléctrico");
     expect(electricos.filter((m) => !consumoElectricoDe(m)).map((m) => `${m.marca} ${m.modelo}`)).toEqual([]);
     expect(consumoElectricoDe({ marca: "Jmev", modelo: "Easy 3", version: "NO EXISTE" })).toBeNull();

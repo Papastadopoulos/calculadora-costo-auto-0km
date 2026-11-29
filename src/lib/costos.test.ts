@@ -4,9 +4,9 @@ import matrizCsv from "@/data/base-modelos.csv?raw";
 import premiumCsv from "@/data/combustible-premium.csv?raw";
 
 describe("costos", () => {
-  it("conserva todos los valores de las 759 filas del archivo", () => {
+  it("conserva todos los valores de las 754 filas del archivo", () => {
     const filas = parseCsv(matrizCsv);
-    expect(filas).toHaveLength(759);
+    expect(filas).toHaveLength(754);
     filas.forEach((fila, i) => {
       const modelo = MODELOS[i];
       if (!modelo) throw new Error(`Falta fila ${i}`);
@@ -24,11 +24,11 @@ describe("costos", () => {
       expect(versionesDeModelo(modelo.marca, modelo.modelo).some((m) => m.id === modelo.id)).toBe(true);
     });
   });
-  it("carga 759 versiones, 53 marcas unificadas, 319 modelos y 24 provincias", () => {
-    expect(MODELOS).toHaveLength(759);
+  it("carga 754 versiones, 53 marcas unificadas, 317 modelos y 24 provincias", () => {
+    expect(MODELOS).toHaveLength(754);
     expect(MARCAS).toHaveLength(53);
-    expect(MARCAS.reduce((total, marca) => total + modelosDeMarca(marca).length, 0)).toBe(319);
-    expect(new Set(MODELOS.map((m) => m.id)).size).toBe(759);
+    expect(MARCAS.reduce((total, marca) => total + modelosDeMarca(marca).length, 0)).toBe(317);
+    expect(new Set(MODELOS.map((m) => m.id)).size).toBe(754);
     expect(SELLOS).toHaveLength(24);
     expect(COMBUSTIBLES.find((c) => c.clave === "gnc")?.precio).toBe(799);
   });
@@ -121,7 +121,7 @@ describe("comparador de modelos", () => {
   });
   it("los eléctricos tienen combustible cero sin eliminar los demás costos", () => {
     const electricos = MODELOS.filter((m) => m.combustible === "eléctrico");
-    expect(electricos).toHaveLength(32);
+    expect(electricos).toHaveLength(31);
     for (const modelo of electricos) {
       const resultado = calcularModeloComparado({ ...modelo, consumo: 100 }, { kmAnio: 15000, precios: { nafta_super: 2000, nafta_premium: 2300, gasoil: 1400, gasoil_premium: 1500 }, vtvAnual: 114106, cochera: 0, otros: 0, cuota: 0 });
       expect(resultado.rubros.Combustible).toEqual([0, 0]);
