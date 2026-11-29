@@ -4,7 +4,7 @@ import { ComparadorModelos } from "@/components/comparador-modelos";
 import { SelectorVersion } from "@/components/selector-version";
 import {
   MODELOS, COMBUSTIBLES, SELLOS, VTV_REF, EQUIPO_GNC_DEFAULT,
-  ars, calcular, calcularModeloComparado, origenDe, consumoElectricoDe, patentamiento, gnc, estimarPatenteArba, fuenteConsumo, NOTA_ELECTRICO, type Modelo, type Combustible, type Origen,
+  ars, calcular, origenDe, consumoElectricoDe, patentamiento, gnc, estimarPatenteArba, fuenteConsumo, NOTA_ELECTRICO, type Modelo, type Combustible, type Origen,
 } from "@/lib/costos";
 
 const TITLE = "¿Cuánto te va a costar tu próximo auto? | Calculadora de costo por km";
@@ -98,14 +98,6 @@ const Card = ({ children, className = "" }: { children: ReactNode; className?: s
 );
 
 const FECHA_PRECIOS = COMBUSTIBLES[0]?.fecha ?? "2026-10";
-/** Ejemplo real para la primera pregunta frecuente: el auto de ejemplo con 15.000 km/año, VTV PBA y precios de referencia. */
-const EJEMPLO_FAQ = (() => {
-  const m = MODELOS[0];
-  const c = m ? calcularModeloComparado(m, { kmAnio: 15000, vtvAnual: VTV_REF.PBA, cochera: 0, otros: 0, cuota: 0,
-    precios: Object.fromEntries(COMBUSTIBLES.map((x) => [x.clave, x.precio])) }) : null;
-  return { auto: m ? `${m.marca} ${m.modelo}` : "auto", mensualMin: c?.mensualMin ?? 0, mensualMax: c?.mensualMax ?? 0 };
-})();
-
 /* ---------- Página ---------- */
 
 function Index() {
@@ -530,21 +522,6 @@ function Index() {
             <li>Combustibles: el valor más alto observado entre las principales estaciones de servicio de CABA (YPF, Shell, Axion y Puma), con el precio vigente de cada estación, según datos oficiales de la Secretaría de Energía (Res. 314/2016), para no subestimar el gasto. El GNC sigue el mismo criterio.</li>
             <li>Seguro: regla calibrada, con recotización trimestral.</li>
           </ul>
-        </section>
-
-        {/* 6. FAQ */}
-        <section>
-          <h2 className="mb-3 text-3xl">Preguntas frecuentes</h2>
-          {[
-            ["¿Cuánto cuesta mantener un auto por mes en Argentina?", `Depende del modelo y de cuánto manejes. Por ejemplo, un ${EJEMPLO_FAQ.auto} manejando 15.000 km al año, sumando combustible, seguro, patente, VTV y service, sale entre ${ars(EJEMPLO_FAQ.mensualMin)} y ${ars(EJEMPLO_FAQ.mensualMax)} por mes. Elegí tu modelo arriba para ver tu rango.`],
-            ["¿Cómo se calcula el costo por kilómetro?", "Sumamos todos los gastos del año (fijos y variables) y los dividimos por los kilómetros que hacés en ese año. Por eso, cuanto más manejás, más se diluyen los gastos fijos."],
-            ["¿Conviene pasar el auto a GNC?", "Si manejás mucho, el ahorro por km suele recuperar el equipo en pocos meses. Usá el comparador \"¿Y a GNC?\" con tu costo de instalación real. Solo se ofrece para autos a nafta: no aplica a diésel ni a eléctricos, y en híbridos no es habitual."],
-          ].map(([q, a]) => (
-            <details key={q} className="border-b border-border">
-              <summary className="cursor-pointer py-3 font-medium">{q}</summary>
-              <p className="mb-3 max-w-[91ch] text-sm text-muted-foreground">{a}</p>
-            </details>
-          ))}
         </section>
       </main>
 
